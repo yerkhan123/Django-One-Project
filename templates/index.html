@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Главная</title>
+    <style>
+        :root {
+            --bg: #eef2f7;
+            --surface: #ffffff;
+            --ink: #1c2430;
+            --muted: #525c6b;
+            --line: #dde3ec;
+            --accent: #1e3a5f;
+            --accent-soft: #e3ebf5;
+            --ok: #15803d;
+            --ok-soft: #dcfce7;
+            --no: #b91c1c;
+            --no-soft: #fee2e2;
+            --radius: 16px;
+            --shadow: 0 1px 2px rgba(28, 36, 48, 0.06), 0 4px 16px rgba(28, 36, 48, 0.05);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            line-height: 1.45;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        /* ---------- Шапка ---------- */
+        header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--line);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            min-height: 68px;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar-btn {
+            padding: 0;
+            border: 2px solid var(--line);
+            border-radius: 50%;
+            background: none;
+            cursor: zoom-in;
+            transition: border-color .15s, transform .15s;
+        }
+
+        .avatar-btn:hover {
+            border-color: var(--accent);
+            transform: scale(1.05);
+        }
+
+        .avatar {
+            display: block;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .avatar-fallback {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: #fff;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .profile-name {
+            font-weight: 600;
+        }
+
+        .logout-form { margin: 0; }
+
+        .logout-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 999px;
+            background: var(--no-soft);
+            color: var(--no);
+            font: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .logout-btn:hover { background: #fecaca; }
+
+        /* ---------- Увеличенное фото ---------- */
+        .photo-dialog {
+            padding: 0;
+            border: none;
+            border-radius: var(--radius);
+            background: transparent;
+            max-width: min(90vw, 520px);
+        }
+
+        .photo-dialog::backdrop {
+            background: rgba(15, 20, 28, 0.75);
+        }
+
+        .photo-dialog[open] {
+            animation: zoom-in .18s ease-out;
+        }
+
+        @keyframes zoom-in {
+            from { opacity: 0; transform: scale(.92); }
+            to   { opacity: 1; transform: scale(1); }
+        }
+
+        .photo-dialog img {
+            display: block;
+            width: 100%;
+            max-height: 80vh;
+            object-fit: contain;
+            border-radius: var(--radius);
+        }
+
+        .photo-caption {
+            width: fit-content;
+            margin: 10px auto 0;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: var(--ink);
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .photo-close {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 36px;
+            height: 36px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.55);
+            color: #fff;
+            font-size: 20px;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        /* ---------- Приветствие и статистика ---------- */
+        .hero {
+            padding: 32px 0 8px;
+        }
+
+        .hero h1 {
+            margin: 0 0 6px;
+            font-size: 36px;
+            line-height: 1.15;
+        }
+
+        .hero p {
+            margin: 0;
+            color: var(--muted);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .stat {
+            padding: 16px 18px;
+            background: var(--surface);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* ---------- Секции ---------- */
+        section {
+            padding: 32px 0 8px;
+        }
+
+        .section-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .section-head h2 {
+            margin: 0;
+            font-size: 26px;
+        }
+
+        .count {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .grid {
+            display: grid;
+            gap: 16px;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        }
+
+        .card {
+            position: relative;
+            padding: 20px;
+            background: var(--surface);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: transform .15s, box-shadow .15s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 2px 4px rgba(28, 36, 48, 0.06), 0 12px 28px rgba(28, 36, 48, 0.1);
+        }
+
+        .empty {
+            padding: 32px;
+            text-align: center;
+            color: var(--muted);
+            background: var(--surface);
+            border: 1px dashed var(--line);
+            border-radius: var(--radius);
+        }
+
+        /* ---------- Категории ---------- */
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: var(--surface);
+            color: var(--ink);
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background .15s, border-color .15s, color .15s;
+        }
+
+        .chip:hover { border-color: var(--accent); }
+
+        .chip.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
+        }
+
+        .chip-count {
+            min-width: 22px;
+            padding: 1px 7px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-size: 12px;
+            text-align: center;
+        }
+
+        .chip.active .chip-count {
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+        }
+
+        /* ---------- Продукты ---------- */
+        .product {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .product-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .stock {
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .stock.yes { background: var(--ok-soft); color: var(--ok); }
+        .stock.no  { background: var(--no-soft); color: var(--no); }
+
+        .product-name {
+            margin: 0;
+            font-size: 20px;
+        }
+
+        .price {
+            margin-top: auto;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .price small {
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 400;
+        }
+
+        .product.out {
+            background: #faf9f7;
+            box-shadow: none;
+            border: 1px dashed var(--line);
+        }
+
+        .product.out .price {
+            color: var(--muted);
+            text-decoration: line-through;
+        }
+
+        /* ---------- Дома ---------- */
+        .house-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            margin-bottom: 14px;
+            border-radius: 12px;
+            background: var(--accent-soft);
+            color: var(--accent);
+        }
+
+        .house-name {
+            margin: 0 0 6px;
+            font-size: 20px;
+        }
+
+        .house-address {
+            margin: 0 0 16px;
+            color: var(--muted);
+        }
+
+        .house-owner {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-top: 14px;
+            border-top: 1px solid var(--line);
+            font-size: 14px;
+        }
+
+        .house-owner img,
+        .house-owner .avatar-fallback {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            object-fit: cover;
+            font-size: 12px;
+        }
+
+        .house-id {
+            position: absolute;
+            top: 16px;
+            right: 18px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        footer {
+            padding: 40px 0;
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        @media (max-width: 560px) {
+            .profile-name { display: none; }
+            .hero h1 { font-size: 28px; }
+            .section-head h2 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-inner">
+            <a class="logo" href="/">Django One</a>
+
+            <div class="profile">
+                {% if user.image %}
+                    <button type="button" class="avatar-btn" id="avatar-btn" title="Открыть фото">
+                        <img class="avatar" src="{{ user.image.url }}" alt="{{ user.username }}">
+                    </button>
+                {% else %}
+                    <div class="avatar-fallback">{{ user.username|slice:":1" }}</div>
+                {% endif %}
+                <span class="profile-name">{{ user.get_full_name|default:user.username }}</span>
+                <form class="logout-form" method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="logout-btn">Выход</button>
+                </form>
+            </div>
+        </div>
+    </header>
+
+    {% if user.image %}
+        <dialog class="photo-dialog" id="photo-dialog">
+            <img src="{{ user.image.url }}" alt="{{ user.username }}">
+            <button type="button" class="photo-close" id="photo-close" aria-label="Закрыть">&times;</button>
+            <div class="photo-caption">{{ user.get_full_name|default:user.username }}</div>
+        </dialog>
+    {% endif %}
+
+    <main class="container">
+        <div class="hero">
+            <h1>Привет, {{ user.first_name|default:user.username }}!</h1>
+            <p>Всё, что есть в базе: дома, продукты и категории.</p>
+
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-value">{{ houses|length }}</div>
+                    <div class="stat-label">Дома</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">{{ products|length }}</div>
+                    <div class="stat-label">Продукты</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">{{ in_stock_count }}</div>
+                    <div class="stat-label">В наличии</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">{{ categories|length }}</div>
+                    <div class="stat-label">Категории</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Категории -->
+        <section>
+            <div class="section-head">
+                <h2>Категории</h2>
+                <span class="count">Нажми, чтобы отфильтровать продукты</span>
+            </div>
+
+            {% if categories %}
+                <div class="chips">
+                    <button type="button" class="chip active" data-category="all">
+                        Все <span class="chip-count">{{ products|length }}</span>
+                    </button>
+                    {% for category in categories %}
+                        <button type="button" class="chip" data-category="{{ category.id }}">
+                            {{ category.name }} <span class="chip-count">{{ category.products_count }}</span>
+                        </button>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty">Категорий пока нет</div>
+            {% endif %}
+        </section>
+
+        <!-- Продукты -->
+        <section>
+            <div class="section-head">
+                <h2>Продукты</h2>
+                <span class="count" id="products-count">{{ products|length }} шт.</span>
+            </div>
+
+            {% if products %}
+                <div class="grid" id="products-grid">
+                    {% for product in products %}
+                        <article class="card product{% if not product.in_stock %} out{% endif %}" data-category="{{ product.category_id }}">
+                            <div class="product-top">
+                                <span class="tag">{{ product.category.name }}</span>
+                                {% if product.in_stock %}
+                                    <span class="stock yes">В наличии</span>
+                                {% else %}
+                                    <span class="stock no">Нет в наличии</span>
+                                {% endif %}
+                            </div>
+                            <h3 class="product-name">{{ product.name }}</h3>
+                            <div class="price">{{ product.price }} ₸ <small>/ кг</small></div>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty">Продуктов пока нет. Добавь их в админке.</div>
+            {% endif %}
+        </section>
+
+        <!-- Дома -->
+        <section>
+            <div class="section-head">
+                <h2>Дома</h2>
+                <span class="count">{{ houses|length }} шт.</span>
+            </div>
+
+            {% if houses %}
+                <div class="grid">
+                    {% for house in houses %}
+                        <article class="card house">
+                            <span class="house-id">#{{ house.id }}</span>
+                            <span class="house-badge" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>
+                            </span>
+                            <h3 class="house-name">{{ house.name }}</h3>
+                            <p class="house-address">{{ house.address }}</p>
+                            <div class="house-owner">
+                                {% if house.user.image %}
+                                    <img src="{{ house.user.image.url }}" alt="{{ house.user.username }}">
+                                {% else %}
+                                    <span class="avatar-fallback">{{ house.user.username|slice:":1" }}</span>
+                                {% endif %}
+                                <span>{{ house.user.username }}</span>
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty">Домов пока нет</div>
+            {% endif %}
+        </section>
+    </main>
+
+    <footer>Django One Project</footer>
+
+    <script>
+        // Увеличение фото по клику
+        const avatarBtn = document.getElementById("avatar-btn");
+        const dialog = document.getElementById("photo-dialog");
+
+        if (avatarBtn && dialog) {
+            avatarBtn.addEventListener("click", () => dialog.showModal());
+            document.getElementById("photo-close").addEventListener("click", () => dialog.close());
+            // закрыть кликом по затемнённому фону
+            dialog.addEventListener("click", (e) => {
+                if (e.target === dialog) dialog.close();
+            });
+        }
+
+        // Фильтр продуктов по категории
+        const chips = document.querySelectorAll(".chip");
+        const products = document.querySelectorAll("#products-grid .product");
+        const countEl = document.getElementById("products-count");
+
+        chips.forEach((chip) => {
+            chip.addEventListener("click", () => {
+                chips.forEach((c) => c.classList.remove("active"));
+                chip.classList.add("active");
+
+                const id = chip.dataset.category;
+                let visible = 0;
+                products.forEach((p) => {
+                    const show = id === "all" || p.dataset.category === id;
+                    p.hidden = !show;
+                    if (show) visible++;
+                });
+                if (countEl) countEl.textContent = visible + " шт.";
+            });
+        });
+    </script>
+</body>
+</html>
